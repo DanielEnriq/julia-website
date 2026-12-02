@@ -2,21 +2,23 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import StoryCard from "./StoryCard";
-import { stories, Story } from "../content/stories";
+import { StoryIndexEntry } from "./StoryCard";
+import { OAG_OUTLET, stories, type Story } from "../content/stories";
 
-/* ---------- Helpers ---------- */
+type OutletId = "oag" | "npr" | "wsn";
 
-function groupByOutlet(stories: Story[]) {
-  return {
-    wsn: stories.filter(
-      (s) => s.outlet === "Washington Square News"
-    ),
-    npr: stories.filter(
-      (s) => s.outlet === "NPR Radio Catskill"
-    ),
-  };
-}
+const outlets: { id: OutletId; label: string; indexLabel: string; title: string; subtitle?: string }[] = [
+  { id: "oag", label: "OAG", indexLabel: "Attorney General", title: OAG_OUTLET },
+  { id: "npr", label: "NPR", indexLabel: "Radio Catskill", title: "NPR Radio Catskill", subtitle: "Reporter & Producer" },
+  { id: "wsn", label: "WSN", indexLabel: "Washington Square News", title: "Washington Square News", subtitle: "Culture Editor" },
+];
+
+const outletGroups = outlets.map((outlet) => ({
+  ...outlet,
+  stories: stories
+    .filter((story) => story.outlet === outlet.title)
+    .sort((first, second) => second.date.localeCompare(first.date)),
+}));
 
 /* ---------- Section Component ---------- */
 
@@ -26,26 +28,26 @@ function StorySection({
   subtitle,
   stories,
 }: {
-  id: "wsn" | "npr";
+  id: OutletId;
   title: string;
   subtitle?: string;
   stories: Story[];
 }) {
   return (
-    <section id={id} className="story-section">
+    <section id={id} className="story-section" aria-labelledby={`${id}-title`}>
       <div className="container">
         <header className="story-section-header">
-          <h2>{title}</h2>
+          <h3 id={`${id}-title`}>{title}</h3>
           {subtitle && (
             <p className="story-section-subtitle">{subtitle}</p>
           )}
         </header>
 
-        <div className="story-list">
+        <ul className="story-index-list" role="list">
           {stories.map((story) => (
-            <StoryCard key={story.id} story={story} />
+            <StoryIndexEntry key={story.id} story={story} outletRole={subtitle} />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -54,101 +56,118 @@ function StorySection({
 /* ---------- Main Grid ---------- */
 
 export default function StoryGrid() {
-  const grouped = groupByOutlet(stories);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const [activeOutlet, setActiveOutlet] = useState<
-    "wsn" | "npr"
-  >("wsn");
+  const [activeOutlet, setActiveOutlet] = useState<OutletId | null>(null);
 
-  /* Rail + fade lifecycle */
   const { scrollYProgress } = useScroll({
     target: gridRef,
-    offset: ["start 60%", "end 40%"],
+    offset: ["start center", "end center"],
   });
 
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const opacity = useTransform(
-    scrollYProgress,
-    [0.1, 0.2, 0.85, 0.95],
-    [0, 1, 1, 0]
-  );
 
-  /* Active section detection */
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>(
-      "#wsn, #npr"
-    );
+    const grid = gridRef.current;
+    if (!grid) return;
+    const sections = Array.from(grid.querySelectorAll<HTMLElement>(".story-section"));
+    const firstHeading = sections[0]?.querySelector(".story-section-header h3");
+    let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveOutlet(
-              entry.target.id as "wsn" | "npr"
-            );
-          }
-        });
-      },
-      {
-        rootMargin: "-40% 0px -40% 0px",
-        threshold: 0.01,
+    function updateActiveOutlet() {
+      const readingLine = window.innerHeight / 2;
+
+      if (firstHeading) {
+        const { top, height } = firstHeading.getBoundingClientRect();
+        if (top + height / 2 > readingLine) {
+          setActiveOutlet(null);
+          return;
+        }
       }
-    );
 
-    sections.forEach((section) => observer.observe(section));
+      const section = sections.find((section) => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top <= readingLine && readingLine < bottom;
+      });
 
-    return () => observer.disconnect();
+      setActiveOutlet(section ? (section.id as OutletId) : null);
+    }
+
+    function scheduleUpdate() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveOutlet();
+      });
+    }
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    resizeObserver.observe(grid);
+    sections.forEach((section) => resizeObserver.observe(section));
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    scheduleUpdate();
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
   return (
-    <div ref={gridRef} className="relative">
-      {/* STICKY RAIL + INDICATOR */}
-      <div className="story-section-rail">
-        <motion.div
-          className="story-section-rail-inner"
-          style={{ opacity }}
-        >
-          {/* OUTLET INDICATOR */}
-          <div className="story-section-indicator">
-            <a
-              href="#npr"
-              className={activeOutlet === "npr" ? "active" : ""}
-            >
-              NPR
+    <section id="story-index" aria-labelledby="story-index-title">
+      <header className="container story-index-header">
+        <h2 id="story-index-title">All stories</h2>
+        <nav className="story-index-jump" aria-label="Jump to an outlet">
+          {outletGroups.map(({ id, indexLabel, title, stories }) => (
+            <a key={id} href={`#${id}`} aria-label={`${title}, ${stories.length} stories`}>
+              {indexLabel}
+              <span aria-hidden="true">{stories.length}</span>
             </a>
-            <a
-              href="#wsn"
-              className={activeOutlet === "wsn" ? "active" : ""}
-            >
-              WSN
-            </a>
-          </div>
+          ))}
+        </nav>
+      </header>
 
-          {/* RAIL */}
-          <div className="story-section-rail-track">
-            <motion.div
-              className="story-section-rail-fill"
-              style={{ scaleY }}
-            />
+      <div ref={gridRef} className="story-grid">
+        <div className="story-section-rail">
+          <div
+            className="story-section-rail-inner"
+            data-visible={activeOutlet !== null}
+          >
+            <nav className="story-section-indicator" aria-label="Portfolio sections">
+              {outlets.map(({ id, label, title }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-label={title}
+                  aria-current={activeOutlet === id ? "location" : undefined}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="story-section-rail-track" aria-hidden="true">
+              <motion.div
+                className="story-section-rail-fill"
+                style={{ scaleY }}
+              />
+            </div>
           </div>
-        </motion.div>
+        </div>
+
+        {outletGroups.map(({ id, title, subtitle, stories }) => (
+          <StorySection
+            key={id}
+            id={id}
+            title={title}
+            subtitle={subtitle}
+            stories={stories}
+          />
+        ))}
       </div>
-
-      {/* CONTENT */}
-      <StorySection
-        id="npr"
-        title="NPR Radio Catskill"
-        subtitle="Reporter & Producer"
-        stories={grouped.npr}
-      />
-
-        <StorySection
-        id="wsn"
-        title="Washington Square News"
-        subtitle="Culture Editor"
-        stories={grouped.wsn}
-      />
-    </div>
+    </section>
   );
 }

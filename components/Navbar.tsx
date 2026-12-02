@@ -2,44 +2,16 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <header
-      style={{
-        borderBottom: "1px solid var(--color-border)",
-      }}
-    >
-      <nav
-        className="container"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          paddingTop: "var(--space-sm)",
-          paddingBottom: "var(--space-sm)",
-        }}
-      >
-        {/* Name / Identity */}
-        <Link
-          href="/#about"
-          style={{
-            fontFamily: "var(--font-serif)",
-            fontSize: "1.25rem",
-            color: "var(--color-text)",
-          }}
-        >
+    <header className="site-header">
+      <nav className="container site-nav" aria-label="Main navigation">
+        <Link href="/#about" className="site-name">
           Julia Kim
         </Link>
 
-        {/* Navigation Links */}
-        <div
-          style={{
-            display: "flex",
-            gap: "var(--space-md)",
-            fontSize: "0.95rem",
-            alignItems: "center",
-          }}
-        >
+        <div className="site-nav-links">
           <Link href="/#about">About</Link>
           <Link href="/#portfolio">Portfolio</Link>
+          <Link href="/#oag">OAG</Link>
 
           {/* Resume — external PDF */}
           <a

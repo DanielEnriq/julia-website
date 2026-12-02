@@ -1,12 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Story } from "../content/stories";
-
-type StoryCardProps = {
-  story: Story;
-};
+import type { Story } from "../content/stories";
 
 function formatMonthYear(dateString: string) {
   const date = new Date(dateString);
@@ -15,96 +8,71 @@ function formatMonthYear(dateString: string) {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 
-export default function StoryCard({ story }: StoryCardProps) {
+export default function StoryCard({
+  story,
+  layout,
+}: {
+  story: Story;
+  layout: "lead" | "supporting";
+}) {
   const formattedDate = formatMonthYear(story.date);
+  const titleId = `featured-${story.id}`;
 
   return (
-    <motion.a
+    <a
       href={story.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="
-        story-card
-        group
-        relative
-        block
-        bg-[var(--color-bg)]
-        transition-transform
-        duration-300
-        ease-out
-        hover:-translate-y-[2px]
-      "
+      className={`story-card story-card--${layout}`}
+      aria-labelledby={titleId}
     >
-      {/* GRID */}
-      <div className="relative grid h-[240px] w-full grid-cols-[32%_48px_1fr]">
-        {/* IMAGE COLUMN — THIS NOW GROWS */}
-        <div
-          className="
-            relative
-            h-full
-            w-full
-            overflow-hidden
-            transition-transform
-            duration-500
-            ease-out
-            will-change-transform
-            group-hover:scale-[1.05]
-          "
-        >
+      {story.imageFit !== "contain" && (
+        <div className="story-card-image">
           <Image
             src={story.image}
-            alt={story.title}
+            alt=""
             fill
-            sizes="(max-width: 768px) 100vw, 40vw"
-            className="
-              object-cover
-              transition-transform
-              duration-700
-              ease-out
-              group-hover:scale-[1.04]
-            "
+            sizes={layout === "lead"
+              ? "(max-width: 768px) 90vw, (max-width: 1200px) 55vw, 640px"
+              : "(max-width: 768px) 90vw, (max-width: 1200px) 34vw, 420px"}
           />
         </div>
+      )}
 
-        {/* INVISIBLE SPACER */}
-        <div aria-hidden />
+      <p className="story-card-meta">
+        {story.outlet}
+        {story.format && ` · ${story.format}`}
+        {formattedDate && <> · <time dateTime={story.date}>{formattedDate}</time></>}
+      </p>
+      <h3 id={titleId}>{story.title}</h3>
+      {story.dek && <p className="story-card-dek">{story.dek}</p>}
+    </a>
+  );
+}
 
-        {/* TEXT */}
-        <div className="flex items-center">
-          <div
-            className="
-              max-w-xl
-              py-10
-              transition-transform
-              duration-400
-              ease-out
-              group-hover:-translate-x-[6px]
-            "
-          >
-            <h3 className="text-2xl font-medium leading-tight text-[var(--color-text)] transition-colors duration-300 group-hover:text-[var(--color-accent)]">
-              {story.title}
-            </h3>
+export function StoryIndexEntry({ story, outletRole }: { story: Story; outletRole?: string }) {
+  const formattedDate = formatMonthYear(story.date);
+  const specificRole = story.role !== outletRole ? story.role : undefined;
+  const detail = story.format ?? specificRole;
+  const titleId = `indexed-${story.id}`;
 
-            <p className="mt-2 text-xs uppercase tracking-wide text-[var(--color-text-muted)]">
-              {formattedDate && (
-                <>
-                  {formattedDate}
-                  {" · "}
-                </>
-              )}
-              {story.outlet}
-              {story.role && ` · ${story.role}`}
-            </p>
-
-            <p className="mt-4 line-clamp-2 text-base leading-relaxed text-[var(--color-text-subtle)]">
-              {story.dek}
-            </p>
-          </div>
+  return (
+    <li>
+      <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-index-entry" aria-labelledby={titleId}>
+        <div className="story-index-copy">
+          <h4 id={titleId}>{story.title}</h4>
+          {story.dek && <p className="story-index-dek">{story.dek}</p>}
         </div>
-      </div>
-    </motion.a>
+        <div className="story-index-meta">
+          {detail && <span>{detail}</span>}
+          {formattedDate && <time dateTime={story.date}>{formattedDate}</time>}
+        </div>
+        <span className="story-index-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
   );
 }

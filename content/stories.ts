@@ -4,19 +4,76 @@ export type Story = {
   title: string;
   outlet: string;
   role?: string;
+  format?: "Newsletter" | "Press release";
   date: string;
 
   url: string;
   image: string;
+  imageFit?: "contain";
 
-  dek: string;
-  highlight: string;
+  dek?: string;
+  highlight?: string;
   topics?: string[];
 };
 
-const DEFAULT_IMAGE = "/images/portrait.jpg";
+export const OAG_OUTLET = "Office of the New York Attorney General";
+const OAG_PRESS_IMAGE = "/images/oag-press-release.webp";
+
+export const featuredStoryIds = [
+  "borough-based-jails",
+  "trans-bookstores",
+  "oag-syracuse-landlord",
+];
 
 export const stories: Story[] = [
+  {
+    id: "oag-voting-by-mail",
+    title: "Voting By Mail Remains Secure in New York",
+    outlet: OAG_OUTLET,
+    format: "Newsletter",
+    date: "2026-10-23",
+    url: "https://newyorkstateag.substack.com/p/voting-by-mail-remains-secure-in",
+    image: "/images/oag-voting-by-mail.jpg",
+  },
+  {
+    id: "oag-weekly-recap",
+    title: "Here’s What My Office Did This Week",
+    outlet: OAG_OUTLET,
+    format: "Newsletter",
+    date: "2026-10-16",
+    url: "https://newyorkstateag.substack.com/p/heres-what-my-office-did-this-week-342",
+    image: "/images/oag-weekly-recap.jpg",
+  },
+  {
+    id: "oag-pennies-for-charity",
+    title: "Attorney General James Releases Annual “Pennies for Charity” Report",
+    outlet: OAG_OUTLET,
+    format: "Press release",
+    date: "2026-11-30",
+    url: "https://ag.ny.gov/press-release/2026/attorney-general-james-releases-annual-pennies-charity-report",
+    image: OAG_PRESS_IMAGE,
+    imageFit: "contain",
+  },
+  {
+    id: "oag-holiday-shopping-scams",
+    title: "Attorney General James Issues Tips for New Yorkers to Avoid Holiday Shopping Scams",
+    outlet: OAG_OUTLET,
+    format: "Press release",
+    date: "2026-11-24",
+    url: "https://ag.ny.gov/press-release/2026/attorney-general-james-issues-tips-new-yorkers-avoid-holiday-shopping-scams",
+    image: OAG_PRESS_IMAGE,
+    imageFit: "contain",
+  },
+  {
+    id: "oag-syracuse-landlord",
+    title: "Attorney General James Permanently Bans Notorious Syracuse Landlord from Owning Rental Properties in New York",
+    outlet: OAG_OUTLET,
+    format: "Press release",
+    date: "2026-11-20",
+    url: "https://ag.ny.gov/press-release/2026/attorney-general-james-permanently-bans-notorious-syracuse-landlord-owning",
+    image: OAG_PRESS_IMAGE,
+    imageFit: "contain",
+  },
     {
       id: "afinity-grad",
       title: "The fight for affinity graduations",
@@ -94,7 +151,7 @@ export const stories: Story[] = [
     title: "‘Tiny Grains’ is an emotional and intimate time capsule of Manhattan’s Chinatown",
     outlet: "Washington Square News",
     role: "Culture Editor",
-    date: "2025-10-29",
+    date: "2024-10-29",
     url: "https://nyunews.com/arts/visual/2024/10/29/tiny-grains/",
     image: "/images/tiny-grains.jpg",
     dek:
@@ -123,7 +180,7 @@ export const stories: Story[] = [
       "‘A Space for Everyone I Love’: This Summer Brings the Hudson Valley’s First Black Trans-Owned Bookstore",
     outlet: "NPR Radio Catskill",
     role: "Reporter & Producer",
-    date: "2026-04-06",
+    date: "2026-04-30",
     url: "https://wjffradio.org/a-space-for-everyone-i-love-this-summer-brings-the-hudson-valleys-first-black-trans-owned-bookstore/",
     image: "/images/trans-bookstores.jpeg",
     dek:
@@ -168,7 +225,7 @@ export const stories: Story[] = [
       "From Slave Patrols to ICE: Scholars Say America’s Immigration Crackdown Has Deep Roots",
     outlet: "NPR Radio Catskill",
     role: "Reporter & Producer",
-    date: "2026-03-02",
+    date: "2026-03-03",
     url: "https://wjffradio.org/ice-is-a-product-of-an-american-history-of-violence/",
     image: "/images/ICE-protest.jpg",
     dek:
@@ -183,7 +240,7 @@ export const stories: Story[] = [
       "How a Local Nonprofit is Bringing Books to Prisons in New York",
     outlet: "NPR Radio Catskill",
     role: "Reporter & Producer",
-    date: "2026-08-11",
+    date: "2025-08-11",
     url: "https://wjffradio.org/how-a-local-nonprofit-is-bringing-books-to-prisons-in-new-york/",
     image: "/images/prison-books.jpg",
     dek:
@@ -226,6 +283,15 @@ export const stories: Story[] = [
 
 
   {
+    id: "catskill-planned-parenthood",
+    title: "Planned Parenthood Cuts Expose and Exacerbate Healthcare Disparities",
+    outlet: "NPR Radio Catskill",
+    role: "Reporter & Producer",
+    date: "2025-07-29",
+    url: "https://radiocatskill.org/planned-parenthood-cuts-expose-and-exacerbate-healthcare-disparities/",
+    image: "/images/catskill-planned-parenthood.jpg",
+  },
+  {
     id: "non-profit",
     title:
       "How an Indigenous-Led Non-Profit is Challenging the Hudson Valley’s Artistic Legacy",
@@ -254,6 +320,16 @@ export const stories: Story[] = [
     highlight:
       "These are the first few lines of the story, this is what it would look like if you hover over each card. For example, this is random text....",
     topics: ["healthcare", "economics", "community"],
+  },
+  {
+    id: "catskill-trans-migration",
+    title:
+      "‘Trans Migration’: Amid Attacks on Gender-Affirming Care, Trans People are Traveling Long Distances to Access Services",
+    outlet: "NPR Radio Catskill",
+    role: "Reporter & Producer",
+    date: "2025-06-18",
+    url: "https://radiocatskill.org/trans-migration-amid-attacks-on-gender-affirming-care-trans-people-are-traveling-long-distances-to-access-services/",
+    image: "/images/catskill-trans-migration.jpg",
   },
 
 ];

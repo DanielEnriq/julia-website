@@ -1,49 +1,32 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
+import SelectedWork from "../components/SelectedWork";
 import StoryGrid from "../components/StoryGrid";
 import ContactSection from "../components/ContactSection";
 
 export default function HomePage() {
   return (
     <>
-      {/* HERO / ABOUT */}
-      <section
-        id="about"
-        className="container"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1.1fr 0.9fr",
-          alignItems: "center",
-          gap: "var(--space-xl)",
-          minHeight: "70vh",
-        }}
-      >
-        {/* Text */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          style={{ maxWidth: "40rem" }}
-        >
-          <h1>Journalism at the intersection of social justice</h1>
+      <section id="about" className="container about-section">
+        <h1 className="about-heading">
+          Journalism at the intersection of social justice
+        </h1>
 
-          <p
-            style={{
-              color: "var(--color-text-muted)",
-              marginBottom: "var(--space-md)",
-            }}
-          >
+        <div className="about-portrait">
+          <Image
+            src="/images/portrait1.jpg"
+            alt="Portrait of Julia Kim"
+            fill
+            priority
+            sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 450px"
+          />
+        </div>
+
+        <div className="about-bio">
+          <p>
             I am Julia Kim, an undergraduate student at New York University
             studying Journalism and Gender & Sexuality Studies.
           </p>
-            <p
-            style={{
-              color: "var(--color-text-muted)",
-              marginBottom: "var(--space-md)",
-            }}
-          >
+          <p>
             Born and raised
             in Missouri, I am passionate about journalism at the intersection of
             social justice and writing stories that center the experiences of
@@ -57,72 +40,15 @@ export default function HomePage() {
           <p>
             <a href="#portfolio">View selected work →</a>
           </p>
-        </motion.div>
-
-        {/* Image */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut", delay: 0.2 }}
-          style={{
-            position: "relative",
-            width: "100%",
-            height: "min(520px, 70vh)",
-            overflow: "hidden",
-          }}
-        >
-          <Image
-            src="/images/portrait1.jpg"
-            alt="Portrait of Julia Kim"
-            fill
-            priority
-            style={{ objectFit: "cover" }}
-          />
-
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-
-            }}
-          />
-        </motion.div>
-
-        {/* Responsive adjustments */}
-        <style jsx>{`
-          @media (max-width: 1023px) {
-            section {
-              gap: var(--space-lg);
-            }
-          }
-
-          @media (max-width: 767px) {
-            section {
-              grid-template-columns: 1fr;
-            }
-
-            h1 {
-              font-size: 2.2rem;
-            }
-          }
-        `}</style>
+        </div>
       </section>
 
-      {/* PORTFOLIO */}
-      <section
-        id="portfolio"
-        className="container"
-        style={{ marginTop: "var(--space-md)" }}
-      >
+      <section id="portfolio" className="container" aria-label="Portfolio">
+        <SelectedWork />
         <StoryGrid />
       </section>
 
-      {/* CONTACT */}
-      <section
-        id="contact"
-        className="container"
-        style={{ marginBottom: "var(--space-2xl)" }}
-      >
+      <section id="contact" className="container">
         <ContactSection />
       </section>
     </>
