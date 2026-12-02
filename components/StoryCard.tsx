@@ -1,77 +1,55 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { Story } from "../content/stories";
 
-function formatMonthYear(dateString: string) {
-  const date = new Date(dateString);
-  if (isNaN(date.getTime())) return null;
+const monthYear = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
-}
-
-export default function StoryCard({
-  story,
-  layout,
-}: {
+type StoryCardProps = {
   story: Story;
-  layout: "lead" | "supporting";
-}) {
-  const formattedDate = formatMonthYear(story.date);
-  const titleId = `featured-${story.id}`;
+  inlinePhoto?: boolean;
+  lead?: boolean;
+  columns?: number;
+  outletRole?: string;
+};
+
+export default function StoryCard({ story, inlinePhoto, lead, columns, outletRole }: StoryCardProps) {
+  const Frame = inlinePhoto ? "figure" : "div";
+  const Caption = inlinePhoto ? "figcaption" : "div";
+  const desktopWidth = (columns ?? 8) / 24;
+  let photoSizes = `(max-width: 374px) 36vw, (max-width: 899px) 48vw, (max-width: 1199px) ${Math.ceil(desktopWidth * 100)}vw, ${Math.ceil(desktopWidth * 1036)}px`;
+  if (lead) {
+    photoSizes = "(max-width: 599px) 94vw, (max-width: 1199px) 54vw, 540px";
+  }
+  if (story.format) photoSizes = "(max-width: 599px) 38vw, (max-width: 1199px) 28vw, 260px";
 
   return (
-    <a
-      href={story.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`story-card story-card--${layout}`}
-      aria-labelledby={titleId}
-    >
-      {story.imageFit !== "contain" && (
-        <div className="story-card-image">
-          <Image
-            src={story.image}
-            alt=""
-            fill
-            sizes={layout === "lead"
-              ? "(max-width: 768px) 90vw, (max-width: 1200px) 55vw, 640px"
-              : "(max-width: 768px) 90vw, (max-width: 1200px) 34vw, 420px"}
-          />
-        </div>
-      )}
-
-      <p className="story-card-meta">
-        {story.outlet}
-        {story.format && ` · ${story.format}`}
-        {formattedDate && <> · <time dateTime={story.date}>{formattedDate}</time></>}
-      </p>
-      <h3 id={titleId}>{story.title}</h3>
-      {story.dek && <p className="story-card-dek">{story.dek}</p>}
-    </a>
-  );
-}
-
-export function StoryIndexEntry({ story, outletRole }: { story: Story; outletRole?: string }) {
-  const formattedDate = formatMonthYear(story.date);
-  const specificRole = story.role !== outletRole ? story.role : undefined;
-  const detail = story.format ?? specificRole;
-  const titleId = `indexed-${story.id}`;
-
-  return (
-    <li>
-      <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-index-entry" aria-labelledby={titleId}>
-        <div className="story-index-copy">
-          <h4 id={titleId}>{story.title}</h4>
-          {story.dek && <p className="story-index-dek">{story.dek}</p>}
-        </div>
-        <div className="story-index-meta">
-          {detail && <span>{detail}</span>}
-          {formattedDate && <time dateTime={story.date}>{formattedDate}</time>}
-        </div>
-        <span className="story-index-arrow" aria-hidden="true">↗</span>
+    <li className={lead ? "lead-clip" : undefined} data-columns={columns} data-format={story.format}
+      style={columns ? ({ "--gallery-span": columns } as CSSProperties) : undefined}>
+      <a href={story.url} target="_blank" rel="noopener noreferrer" className="clip"
+        data-story={story.id} aria-labelledby={`title-${story.id}`}
+        aria-describedby={story.contribution ? `credit-${story.id}` : undefined}>
+        <Frame>
+          {inlinePhoto && (
+            <div className="clip-photo">
+              <Image src={story.image} alt="" width={story.imageSize[0]} height={story.imageSize[1]} sizes={photoSizes} />
+            </div>
+          )}
+          <Caption className="clip-copy">
+            {story.format && <span className="clip-format">{story.format}</span>}
+            <h4 id={`title-${story.id}`}>{story.title}</h4>
+            {story.dek && <p>{story.dek}</p>}
+            {story.contribution && <p id={`credit-${story.id}`}>{story.contribution}</p>}
+            <div className="clip-meta">
+              <time dateTime={story.date}>{monthYear.format(new Date(story.date))}</time>
+              {story.role && story.role !== outletRole && <span>{story.role}</span>}
+            </div>
+          </Caption>
+        </Frame>
+        <span className="clip-read" aria-hidden="true"><span className="clip-read-arrow">→</span></span>
       </a>
     </li>
   );

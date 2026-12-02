@@ -1,5 +1,4 @@
 import Image from "next/image";
-import SelectedWork from "../components/SelectedWork";
 import StoryGrid from "../components/StoryGrid";
 import ContactSection from "../components/ContactSection";
 
@@ -44,11 +43,10 @@ export default function HomePage() {
       </section>
 
       <section id="portfolio" className="container" aria-label="Portfolio">
-        <SelectedWork />
         <StoryGrid />
       </section>
 
-      <section id="contact" className="container">
+      <section id="contact" className="container contact-section" aria-labelledby="contact-title">
         <ContactSection />
       </section>
     </>

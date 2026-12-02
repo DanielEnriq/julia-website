@@ -4,11 +4,13 @@ export type Story = {
   title: string;
   outlet: string;
   role?: string;
+  contribution?: string;
   format?: "Newsletter" | "Press release";
   date: string;
 
   url: string;
   image: string;
+  imageSize: [number, number];
   imageFit?: "contain";
 
   dek?: string;
@@ -19,12 +21,6 @@ export type Story = {
 export const OAG_OUTLET = "Office of the New York Attorney General";
 const OAG_PRESS_IMAGE = "/images/oag-press-release.webp";
 
-export const featuredStoryIds = [
-  "borough-based-jails",
-  "trans-bookstores",
-  "oag-syracuse-landlord",
-];
-
 export const stories: Story[] = [
   {
     id: "oag-voting-by-mail",
@@ -34,6 +30,7 @@ export const stories: Story[] = [
     date: "2026-10-23",
     url: "https://newyorkstateag.substack.com/p/voting-by-mail-remains-secure-in",
     image: "/images/oag-voting-by-mail.jpg",
+    imageSize: [960, 540],
   },
   {
     id: "oag-weekly-recap",
@@ -43,6 +40,7 @@ export const stories: Story[] = [
     date: "2026-10-16",
     url: "https://newyorkstateag.substack.com/p/heres-what-my-office-did-this-week-342",
     image: "/images/oag-weekly-recap.jpg",
+    imageSize: [960, 540],
   },
   {
     id: "oag-pennies-for-charity",
@@ -52,6 +50,7 @@ export const stories: Story[] = [
     date: "2026-11-30",
     url: "https://ag.ny.gov/press-release/2026/attorney-general-james-releases-annual-pennies-charity-report",
     image: OAG_PRESS_IMAGE,
+    imageSize: [960, 540],
     imageFit: "contain",
   },
   {
@@ -62,16 +61,19 @@ export const stories: Story[] = [
     date: "2026-11-24",
     url: "https://ag.ny.gov/press-release/2026/attorney-general-james-issues-tips-new-yorkers-avoid-holiday-shopping-scams",
     image: OAG_PRESS_IMAGE,
+    imageSize: [960, 540],
     imageFit: "contain",
   },
   {
     id: "oag-syracuse-landlord",
+    contribution: "Julia Kim authored the opening and a quote for this release.",
     title: "Attorney General James Permanently Bans Notorious Syracuse Landlord from Owning Rental Properties in New York",
     outlet: OAG_OUTLET,
     format: "Press release",
     date: "2026-11-20",
     url: "https://ag.ny.gov/press-release/2026/attorney-general-james-permanently-bans-notorious-syracuse-landlord-owning",
     image: OAG_PRESS_IMAGE,
+    imageSize: [960, 540],
     imageFit: "contain",
   },
     {
@@ -82,6 +84,7 @@ export const stories: Story[] = [
       date: "2026-04-30",
       url: "https://nyunews.com/underthearch/graduation/2026/04/30/affinity-graduation/",
       image: "/images/affinity.jpeg",
+      imageSize: [2001, 1334],
       dek:
         "After NYU’s abrupt cancellation of affinity graduations in February, students quickly mobilized to reverse the university’s decision.",
       highlight:
@@ -96,6 +99,7 @@ export const stories: Story[] = [
     date: "2026-02-11",
     url: "https://nyunews.com/culture/iequity/2026/02/11/asian-american-identity-ice/",
     image: "/images/culture-corky-lee.jpg",
+    imageSize: [1296, 864],
     dek:
       "“Asian American” is not just a label — it’s a political commitment against the forces of racism, capitalism and imperialism.",
     highlight:
@@ -110,6 +114,7 @@ export const stories: Story[] = [
     date: "2025-09-17",
     url: "https://nyunews.com/2025/09/17/culture/iequity/borough-based-jails/",
     image: "/images/culture-iequity-boroughjails.jpg",
+    imageSize: [2001, 1334],
     dek:
       "As New York City finally closes Rikers Island, its plan to build four new jails — two of which are within minutes of NYU dorms — has not been without criticism.",
     highlight:
@@ -125,6 +130,7 @@ export const stories: Story[] = [
     date: "2025-10-06",
     url: "https://nyunews.com/underthearch/commuter/2025/10/6/transportation-accessibility/",
     image: "/images/Accesibility-Elevator.jpg",
+    imageSize: [2001, 1334],
     dek:
       "Despite New York City’s robust network of public transportation, residents with disabilities face everyday barriers in getting around.",
     highlight:
@@ -140,6 +146,7 @@ export const stories: Story[] = [
     date: "2025-11-19",
     url: "https://nyunews.com/culture/iequity/2025/11/19/students-behind-mamdani/",
     image: "/images/culture-iequity-students-Zohran-1200x800.jpg",
+    imageSize: [1200, 800],
     dek:
       "Students who helped build Zohran Mamdani’s mayoral campaign now plan to carry the momentum through his tenure.",
     highlight:
@@ -154,6 +161,7 @@ export const stories: Story[] = [
     date: "2024-10-29",
     url: "https://nyunews.com/arts/visual/2024/10/29/tiny-grains/",
     image: "/images/tiny-grains.jpg",
+    imageSize: [1200, 800],
     dek:
       "Pearl River Mart’s latest exhibition provides a snapshot of the Chinatown community’s perseverance during the pandemic.",
     highlight:
@@ -168,6 +176,7 @@ export const stories: Story[] = [
       date: "2024-11-18",
       url: "https://nyunews.com/culture/iequity/2024/11/18/bookstores/",
       image: "/images/bookstores.jpg",
+      imageSize: [1920, 1280],
       dek:
         "Skip the corporate chains and flip through the unique shelves of five bookstores focused on showcasing the stories of marginalized groups.",
       highlight:
@@ -183,6 +192,7 @@ export const stories: Story[] = [
     date: "2026-04-30",
     url: "https://wjffradio.org/a-space-for-everyone-i-love-this-summer-brings-the-hudson-valleys-first-black-trans-owned-bookstore/",
     image: "/images/trans-bookstores.jpeg",
+    imageSize: [1536, 1466],
     dek:
       "Founder Awa-Moon Barnett envisions her new mobile bookshop as a pathway for increasing literacy and community organizing in the region.",
     highlight:
@@ -198,6 +208,7 @@ export const stories: Story[] = [
     date: "2026-04-06",
     url: "https://wjffradio.org/theres-no-justice-new-york-introduces-bill-to-increase-oversight-on-body-scanners-in-state-prisons/",
     image: "/images/no-justice-photo.jpg",
+    imageSize: [974, 581],
     dek:
       "The state bill follows hundreds of women coming out in the last year about being turned away for body scanners flagging menstrual products as contraband.",
     highlight:
@@ -213,6 +224,7 @@ export const stories: Story[] = [
     date: "2026-03-19",
     url: "https://wjffradio.org/nonprofit-libraries-no-longer-able-to-process-passport-applications/",
     image: "/images/library-passport-photo.jpg",
+    imageSize: [1536, 872],
     dek:
       "Making up almost half of New York’s libraries, nonprofit libraries had been able to process passport applications for decades until now.",
     highlight:
@@ -228,6 +240,7 @@ export const stories: Story[] = [
     date: "2026-03-03",
     url: "https://wjffradio.org/ice-is-a-product-of-an-american-history-of-violence/",
     image: "/images/ICE-protest.jpg",
+    imageSize: [1919, 1440],
     dek:
       "The rise in ICE violence against immigrant communities calls back to American history.",
     highlight:
@@ -243,6 +256,7 @@ export const stories: Story[] = [
     date: "2025-08-11",
     url: "https://wjffradio.org/how-a-local-nonprofit-is-bringing-books-to-prisons-in-new-york/",
     image: "/images/prison-books.jpg",
+    imageSize: [1536, 684],
     dek:
       "The Prison Books Project is partnering with local bookstores in the Hudson Valley to increase access to books in state prisons.",
     highlight:
@@ -258,27 +272,12 @@ export const stories: Story[] = [
     date: "2025-09-04",
     url: "https://wjffradio.org/they-treat-us-like-inmates-loved-ones-of-incarcerated-individuals-cite-uncertainty-and-powerlessness-navigating-the-system/",
     image: "/images/loved-ones.jpg",
+    imageSize: [1536, 864],
     dek:
       "Families of incarcerated individuals are facing little-to-no support within the criminal legal system. ",
     highlight:
       "These are the first few lines of the story, this is what it would look like if you hover over each card. For example, this is random text....",
     topics: ["healthcare", "economics", "community"],
-  },
-
-
-  {
-    id: "prisons-post-strike",
-    title: "Understaffed or Overpopulated?: Looking Inside New York’s Prisons Post-Strike",
-    outlet: "NPR Radio Catskill",
-    role: "Reporter & Producer",
-    date: "2025-08-26",
-    url: "https://wjffradio.org/understaffed-or-overpopulated-looking-inside-new-yorks-prisons-post-strike/",
-    image: "/images/catskill-prisons.jpg",
-    dek:
-      "Since the correctional officers’ strike, incarcerated New Yorkers are struggling amidst frequent lockdowns, an absence in programming and the summer heat.",
-    highlight:
-      "These are the first few lines of the story, this is what it would look like if you hover over each card. For example, this is random text....",
-    topics: ["incarceration", "labor", "public institutions"],
   },
 
 
@@ -290,6 +289,7 @@ export const stories: Story[] = [
     date: "2025-07-29",
     url: "https://radiocatskill.org/planned-parenthood-cuts-expose-and-exacerbate-healthcare-disparities/",
     image: "/images/catskill-planned-parenthood.jpg",
+    imageSize: [2048, 1152],
   },
   {
     id: "non-profit",
@@ -300,6 +300,7 @@ export const stories: Story[] = [
     date: "2025-07-15",
     url: "https://wjffradio.org/forge-project-how-an-indigenous-led-non-profit-is-challenging-the-hudson-valleys-artistic-legacy/",
     image: "/images/non-profit.jpg",
+    imageSize: [1536, 864],
     dek:
       "The Forge Project strives to support contemporary Indigenous artists while raising questions about the colonial histories of Western art.",
     highlight:
@@ -315,6 +316,7 @@ export const stories: Story[] = [
     date: "2025-07-09",
     url: "https://wjffradio.org/the-system-is-so-fundamentally-broken-local-pharmacies-are-increasingly-having-to-cut-prescriptions-and-close-their-doors/",
     image: "/images/catskill-pharmacies.jpg",
+    imageSize: [2048, 1152],
     dek:
       "Local pharmacies are closing at increasing rates across the country and cite PBMs as the culprit for significant profit losses.",
     highlight:
@@ -330,6 +332,7 @@ export const stories: Story[] = [
     date: "2025-06-18",
     url: "https://radiocatskill.org/trans-migration-amid-attacks-on-gender-affirming-care-trans-people-are-traveling-long-distances-to-access-services/",
     image: "/images/catskill-trans-migration.jpg",
+    imageSize: [900, 506],
   },
 
 ];
