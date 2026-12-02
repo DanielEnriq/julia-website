@@ -4,10 +4,6 @@ export default function ContactSection() {
       <h2 id="contact-title">Contact</h2>
       <dl className="contact-details">
         <div className="contact-line">
-          <dt>Story Tips</dt>
-          <dd><a href="mailto:jkim@nyunews.com">jkim@nyunews.com</a></dd>
-        </div>
-        <div className="contact-line">
           <dt>General Inquiries</dt>
           <dd><a href="mailto:jjk9916@nyu.edu">jjk9916@nyu.edu</a></dd>
         </div>

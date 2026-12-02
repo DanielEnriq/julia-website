@@ -29,11 +29,10 @@ export default function HomePage() {
             Born and raised
             in Missouri, I am passionate about journalism at the intersection of
             social justice and writing stories that center the experiences of
-            historically marginalized communities. I currently work as the
-            Culture Editor for NYU’s independent student newspaper Washington
-            Square News, where my reporting takes the form of long-form feature
-            stories on social-political issues affecting the NYU and NYC
-            communities, with an emphasis on covering the criminal legal system.
+            historically marginalized communities. My work across communications and
+            journalism has taken the form of long-form feature stories on
+            social-political issues affecting NYC and NYS communities, with an
+            emphasis on covering the healthcare and criminal legal systems.
           </p>
 
           <p>

@@ -10,7 +10,7 @@ Editors and readers should be able to get a quick sense of Julia’s reporting a
 
 ## Portfolio structure
 
-- Selected work is a single collection. Each story appears once, grouped by outlet. Radio Catskill opens with the Planned Parenthood story, followed by the pharmacies story in the second row. Washington Square News opens with the transportation accessibility feature.
+- Selected work is a single collection. Each story appears once, grouped by outlet. Radio Catskill opens with the prison body-scanner bill story, followed by the pharmacies story in the second row. Washington Square News opens with the transportation accessibility feature.
 - The Office of the New York Attorney General opens with Voting By Mail and Pennies for Charity. Label each clip with its format.
 - Use Julia’s existing bio and the published headlines, dates, links, summaries, and photos. Use clear, literal language for navigation.
 

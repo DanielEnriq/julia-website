@@ -8,7 +8,7 @@ const outlets = [
   { id: "oag", short: "OAG", label: "Attorney General", title: OAG_OUTLET, role: "",
     first: ["oag-voting-by-mail", "oag-pennies-for-charity", "oag-weekly-recap"], leadCount: 2 },
   { id: "npr", short: "NPR", label: "Radio Catskill", title: "NPR Radio Catskill", role: "Reporter & Producer",
-    first: ["catskill-planned-parenthood", "local-pharmacies"], leadCount: 1 },
+    first: ["no-justice", "local-pharmacies"], leadCount: 1 },
   { id: "wsn", short: "WSN", label: "Washington Square News", title: "Washington Square News", role: "Culture Editor",
     first: ["transportation-accessibility"], leadCount: 1 },
 ].map(outlet => {
